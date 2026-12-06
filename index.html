@@ -2,6 +2,17 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<!-- Sentry: errors and page-load timings, so breakages get noticed. No replay, no cookies, no IPs, no console lines. -->
+<script src="https://browser.sentry-cdn.com/11.23.0/bundle.tracing.min.js" integrity="sha384-2YbXV5KQkGzJTAMFjIh8BNUmVNA5y7Y/x5XVi3Yck30DjyxfL8gCvuu2kKpqrYdw" crossorigin="anonymous"></script>
+<script>
+  window.Sentry && Sentry.init({
+    dsn: "https://6fbea767f62980dd5cda2de336a97258@o4512556870402048.ingest.us.sentry.io/4512556989808640",
+    environment: /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? "development" : "production",
+    integrations: [Sentry.browserTracingIntegration()],
+    tracesSampleRate: 0.1,
+    beforeBreadcrumb: function (b) { return b.category === "console" ? null : b; }
+  });
+</script>
 <script>/* pick the theme before first paint: saved choice, else the system's light/dark setting */
 try { var tbT = localStorage.getItem("tb-theme"); document.documentElement.dataset.theme = tbT === "light" || tbT === "dark" ? tbT : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
